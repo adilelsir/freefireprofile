@@ -1,0 +1,563 @@
+/* لوحة الألوان والأبعاد المستوحاة من ألعاب الموبايل */
+:root {
+    --bg-black: #08080c;
+    --card-grey: #12121a;
+    --card-border: #1f1f2e;
+    --ff-orange: #ff5722;
+    --ff-orange-glow: #ff7043;
+    --text-white: #ffffff;
+    --text-muted: #8e8e9f;
+    --whatsapp-green: #25d366;
+}
+
+/* تصفير الإعدادات وتأسيس تجربة مرنة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-black);
+    color: var(--text-white);
+    line-height: 1.5;
+    overflow-x: hidden;
+    touch-action: pan-y; 
+}
+
+/* الهيدر: شريط تحكم علوي مع تأثير زجاجي غامق */
+.top-header {
+    padding: 12px 16px;
+    background: rgba(8, 8, 12, 0.9);
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 87, 34, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.profile-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.img-container {
+    position: relative;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--ff-orange), transparent);
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.owner-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    color: var(--text-white);
+}
+
+/* زر الهامبرغر */
+.hamburger-btn {
+    background: none;
+    border: none;
+    width: 30px;
+    height: 24px;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1003;
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-white);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.hamburger-btn.open span:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+    background-color: var(--ff-orange);
+}
+
+.hamburger-btn.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.open span:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+    background-color: var(--ff-orange);
+}
+
+/* درج القائمة الجانبية */
+.sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; 
+    width: 85%;
+    max-width: 320px;
+    height: 100vh;
+    background: rgba(14, 14, 22, 0.98);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    z-index: 1002;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-left: 2px solid rgba(255, 87, 34, 0.3);
+}
+
+.sidebar-menu.open {
+    right: 0 !important;
+}
+
+.menu-header {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--ff-orange);
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-links li a {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.menu-links li a i {
+    color: var(--ff-orange);
+    font-size: 1rem;
+    width: 20px;
+}
+
+.menu-links li a:hover {
+    background: var(--ff-orange);
+    color: var(--text-white);
+    border-color: var(--ff-orange-glow);
+    transform: translateX(-4px);
+}
+
+.menu-links li a:hover i {
+    color: var(--text-white);
+}
+
+/* الغطاء المعتم الخلفي */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1001;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.menu-overlay.open {
+    display: block;
+    opacity: 1;
+}
+
+/* قسم الهيرو */
+.hero {
+    padding: 40px 16px;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(255, 87, 34, 0.15) 0%, transparent 75%);
+}
+
+.account-name {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #ff1744; 
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px rgba(255, 23, 68, 0.65), 0 0 40px rgba(255, 23, 68, 0.3); 
+}
+
+.tag-container {
+    display: flex;
+    justify-content: center;
+}
+
+.pro-tag {
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: var(--ff-orange);
+    color: var(--text-white);
+    padding: 6px 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0% 100%);
+    box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+}
+
+/* الحاوية الأساسية للمحتوى */
+.container {
+    padding: 0 16px;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* شبكة المعلومات */
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.card {
+    background-color: var(--card-grey);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 3px solid var(--ff-orange); 
+    border-top: 1px solid var(--card-border);
+    border-right: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--card-border);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.card-header i {
+    color: var(--ff-orange);
+    font-size: 1.1rem;
+}
+
+.card h2 {
+    color: var(--text-white);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card ul li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.icon-bullet {
+    color: var(--ff-orange);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+
+.card span, .highlight {
+    color: var(--ff-orange);
+    font-weight: 700;
+}
+
+/* 🎢 تنسيقات الـ Carousel الاحترافي لمنع تسريب السحب للقائمة 🎢 */
+.highlights-section {
+    margin: 32px 0;
+}
+
+.video-grid {
+    display: flex; 
+    overflow-x: auto; 
+    gap: 16px;
+    padding-bottom: 15px; 
+    scroll-snap-type: x mandatory; 
+    -webkit-overflow-scrolling: touch; 
+    
+    /* 🛠️ الخطوة الأهم: قفل ومنع امتداد السحب الأفقي إلى القائمة الخارجية تماماً */
+    overscroll-behavior-x: contain; 
+}
+
+.video-card {
+    flex: 0 0 82%; /* حجم مثالي وموحد للـ Carousel يعرض الكرت بشكل ممتاز في الهواتف */
+    scroll-snap-align: center; /* ارتكاز الكرت في المنتصف تماماً مثل الـ Carousel العالمي */
+    background-color: var(--card-grey);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; 
+    background: #000;
+}
+
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    background-color: #000;
+}
+
+video:fullscreen {
+    object-fit: contain !important;
+}
+
+video:-webkit-full-screen {
+    object-fit: contain !important;
+}
+
+.video-info {
+    padding: 12px;
+    text-align: center;
+}
+
+.video-info h3 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.video-info h3 i {
+    color: var(--ff-orange);
+    margin-right: 4px;
+}
+
+/* تصميم شريط التمرير المخصص السفلي */
+.video-grid::-webkit-scrollbar {
+    height: 5px; 
+}
+
+.video-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+}
+
+.video-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 87, 34, 0.4); 
+    border-radius: 10px;
+}
+
+.video-grid::-webkit-scrollbar-thumb:hover {
+    background: var(--ff-orange); 
+}
+
+/* قسم البطولات */
+.tournaments {
+    margin: 32px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--ff-orange);
+    margin: 8px auto 0 auto;
+    border-radius: 2px;
+}
+
+.tour-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px;
+}
+
+.tour-box {
+    background-color: var(--card-grey);
+    padding: 20px 12px;
+    text-align: center;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 87, 34, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 87, 34, 0.1);
+}
+
+.tour-icon {
+    font-size: 1.4rem;
+    color: var(--ff-orange);
+}
+
+.tour-box span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-white);
+}
+
+/* الفوتر ومواقع التواصل الاجتماعي */
+footer {
+    text-align: center;
+    padding: 32px 16px;
+    background-color: #040406;
+    border-top: 1px solid var(--card-border);
+    margin-top: 40px;
+}
+
+.social-icons {
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icons a {
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    transition: transform 0.2s ease;
+}
+
+.social-icons a:hover {
+    color: var(--ff-orange);
+    transform: scale(1.1);
+}
+
+.social-icons a.whatsapp-link:hover {
+    color: var(--whatsapp-green);
+}
+
+.copyright {
+    color: #4e4e5e;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+/* 🖥️ تعديل استجابة الشاشات الكبيرة للحاسوب */
+@media (min-width: 769px) {
+    .top-header {
+        padding: 15px 5%;
+    }
+
+    .hero {
+        padding: 80px 20px;
+    }
+
+    .account-name {
+        font-size: 3.5rem;
+    }
+
+    .pro-tag {
+        font-size: 1.1rem;
+        padding: 8px 24px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+        display: grid;
+        gap: 24px;
+    }
+
+    /* يثبت كمنصة ممتدة على الحواسب دون سحب */
+    .video-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        overflow-x: visible; 
+        padding-bottom: 0;
+        overscroll-behavior-x: auto;
+    }
+
+    .video-card {
+        flex: none; 
+    }
+
+    .video-info h3 {
+        font-size: 0.9rem;
+    }
+
+    .video-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--ff-orange);
+        box-shadow: 0 10px 20px rgba(255, 87, 34, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .tour-grid {
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 20px;
+    }
+    
+    .tour-box {
+        padding: 30px 20px;
+    }
+    
+    .tour-box:hover {
+        transform: translateY(-5px);
+        border-color: var(--ff-orange);
+        box-shadow: 0 10px 20px rgba(255, 87, 34, 0.15);
+    }
+}
