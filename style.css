@@ -550,11 +550,14 @@ footer {
         grid-template-columns: repeat(4, 1fr); 
         gap: 20px;
     }
-    
+
     .tour-box {
         padding: 30px 20px;
     }
-    
+    .tour-box span a {
+        text-decoration: none;
+        color: #ffffff;
+    }
     .tour-box:hover {
         transform: translateY(-5px);
         border-color: var(--ff-orange);
